@@ -7,8 +7,22 @@ export const formvalide = (plantName, plantScientificName, plantCategory, plantE
     const quantityError = document.querySelector("#quantity-error")
     const priceError = document.querySelector("#price-error")
     const imageError = document.querySelector("#image-error")
+
+    nameError.textContent = ""
+    nameScientifiqueError.textContent =  ""
+    categoryError.textContent = ""
+    expositionError.textContent = ""
+    quantityError.textContent = ""
+    priceError.textContent = ""
+    imageError.textContent = ""
+
     if (plantName.trim() === "") {
         nameError.textContent = "le nom est vide"
+        return false
+    }
+    const nameRegex = /^[A-Za-zÀ-ÿ\s'-]+$/;
+    if (!nameRegex.test(plantName)) {
+        nameError.textContent = "Le nom contient des caractères invalides !";
         return false
     }
     if (plantScientificName.trim() === "") {
@@ -23,18 +37,28 @@ export const formvalide = (plantName, plantScientificName, plantCategory, plantE
         expositionError.textContent = "choise un exposition"
         return false
     }
-    if (plantQuantity.trim() === "" || Number.isNaN(Number(plantQuantity)) || Number(plantQuantity) < 0) {
+    if (plantQuantity.trim() === "" || Number.isNaN(Number(plantQuantity)) 
+            || Number(plantQuantity) < 0 || !Number.isInteger(Number(plantQuantity))) {
         quantityError.textContent = "entre un nomber de quantity positive !"
         return false
     }
-    if (plantPrice.trim() === "" || Number.isNaN(Number(plantPrice)) || Number(plantPrice) < 0) {
+    if (plantPrice.trim() === "" || Number.isNaN(Number(plantPrice))
+            || Number(plantPrice) < 0) {
         priceError.textContent = "entre un nomber de price positive !"
         return false
     }
-    if (plantImage.trim() === "") {
-        imageError.textContent = "image introvable !"
+    try{
+        if(plantImage.trim() !== ""){
+            const url = new URL(plantImage)
+            if(url.protocol !== "http:" && url.protocol !== "https:"){
+                throw new Error("Entre URL se la forme http: ou https:")
+            }
+        }
+        
+    }catch(error){
+        imageError.textContent = `Error cette image et introvable`
         return false
     }
-    return true
 
+    return true
 } 

@@ -1,11 +1,11 @@
-import { getPlants } from "./plants.js";
+import { getPlants, allPlants } from "./plants.js";
 import { affichageContainer } from "./affichage.js";
 import { formvalide } from "./validation.js";
 
 
 async function initApp() {
-    const allPlants = await getPlants()
-    allPlants.forEach((plant) => {
+    const tousPlants = await getPlants()
+    tousPlants.forEach((plant) => {
         affichageContainer(plant)
     })
 }
@@ -26,6 +26,21 @@ plantForm.addEventListener("submit", (event) => {
     const valider = formvalide(plantName, plantScientificName, plantCategory, plantExposition, plantQuantity, plantPrice, plantImage)
 
     if(!valider) return
-    
 
+    const newId = crypto.randomUUID()
+
+    const objPlant = {
+        id: newId,
+        name: plantName,
+        scientificName: plantScientificName,
+        category: plantCategory,
+        exposition: plantExposition,
+        quantity: Number(plantQuantity),
+        price: Number(plantPrice),
+        image: plantImage,
+    }
+    allPlants.unshift(objPlant)
+
+    affichageContainer(objPlant)
+    plantForm.reset()
 })
