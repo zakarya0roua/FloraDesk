@@ -1,8 +1,8 @@
-import { allPlants } from "./plants.js"
 
 
 const plantsContainer = document.querySelector("#plants-container")
 export const affichageContainer = (plant) => {
+
     const divprancipale = document.createElement("div")
     const img = document.createElement("img")
     const nom = document.createElement("h1")
