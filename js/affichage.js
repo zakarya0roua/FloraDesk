@@ -1,0 +1,34 @@
+import { allPlants } from "./plants.js"
+
+
+const plantsContainer = document.querySelector("#plants-container")
+export const affichageContainer = (plant) => {
+    const divprancipale = document.createElement("div")
+    const img = document.createElement("img")
+    const nom = document.createElement("h1")
+    const scientificName = document.createElement("h2")
+    const category = document.createElement("p")
+    const exposition = document.createElement("p")
+    const quantity = document.createElement("p")
+    const price = document.createElement("p")
+
+    divprancipale.classList.add("bg-white", "rounded-2xl", "shadow-md", "overflow-hidden", "p-4", "flex", "flex-col", "gap-3")
+    img.classList.add("w-full", "h-48", "object-cover", "rounded-xl")
+    nom.classList.add("text-xl", "font-bold", "text-gray-800")
+    scientificName.classList.add("text-sm", "italic", "text-gray-500")
+    category.classList.add("text-sm", "text-emerald-700", "font-semibold")
+    exposition.classList.add("text-sm", "text-gray-600")
+    quantity.classList.add("text-sm", "text-gray-700")
+    price.classList.add("text-lg", "font-bold", "text-emerald-600")
+
+    img.src = plant.image
+    nom.textContent = plant.name
+    scientificName.textContent = plant.scientificName
+    category.textContent = plant.category
+    exposition.textContent = plant.exposition
+    quantity.textContent = plant.quantity
+    price.textContent = `${plant.price} DH`
+
+    divprancipale.append(img, nom, scientificName, category, exposition, quantity, price)
+    plantsContainer.append(divprancipale)
+}
