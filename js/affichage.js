@@ -12,6 +12,8 @@ export const affichageContainer = (plant) => {
     const quantity = document.createElement("p")
     const price = document.createElement("p")
     const btnModif = document.createElement("button")
+    const btnSuppr = document.createElement("button")
+
     
 
     divprancipale.classList.add("bg-white", "rounded-2xl", "shadow-md", "overflow-hidden", "p-4", "flex", "flex-col", "gap-3")
@@ -23,8 +25,11 @@ export const affichageContainer = (plant) => {
     quantity.classList.add("text-sm", "text-gray-700")
     price.classList.add("text-lg", "font-bold", "text-emerald-600")
     btnModif.classList.add("btn-modifier", "bg-emerald-600", "hover:bg-emerald-700", "text-white", "font-semibold", "px-4", "py-2", "rounded-xl", "transition", "duration-200", "cursor-pointer", "shadow-sm")
+    btnSuppr.classList.add("btn-supprimer", "bg-red-700", "hover:bg-red-500", "text-white", "font-semibold", "px-4", "py-2", "rounded-xl", "transition", "duration-200", "cursor-pointer", "shadow-sm")
 
     btnModif.dataset.id = plant.id
+    btnSuppr.dataset.id = plant.id
+
 
     img.src = plant.image
     nom.textContent = plant.name
@@ -34,8 +39,9 @@ export const affichageContainer = (plant) => {
     quantity.textContent = plant.quantity
     price.textContent = `${plant.price} DH`
     btnModif.textContent = "✏️ Modifier"
+    btnSuppr.textContent = "🗑️ Supprimer"
 
-    divprancipale.append(img, nom, scientificName, category, exposition, quantity, price, btnModif)
+    divprancipale.append(img, nom, scientificName, category, exposition, quantity, price, btnModif, btnSuppr)
     plantsContainer.append(divprancipale)
 }
 
