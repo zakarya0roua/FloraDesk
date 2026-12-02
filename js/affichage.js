@@ -1,4 +1,4 @@
-
+import { allPlants } from "./plants.js";
 
 const plantsContainer = document.querySelector("#plants-container")
 export const affichageContainer = (plant) => {
@@ -11,6 +11,8 @@ export const affichageContainer = (plant) => {
     const exposition = document.createElement("p")
     const quantity = document.createElement("p")
     const price = document.createElement("p")
+    const btnModif = document.createElement("button")
+    
 
     divprancipale.classList.add("bg-white", "rounded-2xl", "shadow-md", "overflow-hidden", "p-4", "flex", "flex-col", "gap-3")
     img.classList.add("w-full", "h-48", "object-cover", "rounded-xl")
@@ -20,6 +22,9 @@ export const affichageContainer = (plant) => {
     exposition.classList.add("text-sm", "text-gray-600")
     quantity.classList.add("text-sm", "text-gray-700")
     price.classList.add("text-lg", "font-bold", "text-emerald-600")
+    btnModif.classList.add("btn-modifier", "bg-emerald-600", "hover:bg-emerald-700", "text-white", "font-semibold", "px-4", "py-2", "rounded-xl", "transition", "duration-200", "cursor-pointer", "shadow-sm")
+
+    btnModif.dataset.id = plant.id
 
     img.src = plant.image
     nom.textContent = plant.name
@@ -28,7 +33,16 @@ export const affichageContainer = (plant) => {
     exposition.textContent = plant.exposition
     quantity.textContent = plant.quantity
     price.textContent = `${plant.price} DH`
+    btnModif.textContent = "✏️ Modifier"
 
-    divprancipale.append(img, nom, scientificName, category, exposition, quantity, price)
+    divprancipale.append(img, nom, scientificName, category, exposition, quantity, price, btnModif)
     plantsContainer.append(divprancipale)
+}
+
+
+export const modifCard = () => {
+    plantsContainer.innerHTML = ""
+    allPlants.forEach((pla) => {
+        affichageContainer(pla)
+    })
 }
