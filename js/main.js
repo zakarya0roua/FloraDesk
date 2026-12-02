@@ -75,10 +75,10 @@ plantForm.addEventListener("submit", (event) => {
 const plantsContainer = document.querySelector("#plants-container")
 plantsContainer.addEventListener("click", (event) => {
     
-    const btnClick = event.target.closest(".btn-modifier")
-    if (btnClick === null) return
+    const btnClickMode = event.target.closest(".btn-modifier")
+    if (btnClickMode === null) return
     
-    idModif = btnClick.dataset.id
+    idModif = btnClickMode.dataset.id
     
     const findPlant = allPlants.find((f) => f.id === idModif)
     if (!findPlant) return
@@ -92,4 +92,18 @@ plantsContainer.addEventListener("click", (event) => {
     plantPrice.value = findPlant.price
     plantImage.value = findPlant.image
 
+})
+
+plantsContainer.addEventListener("click", (e) => {
+    const btnClickSupp = e.target.closest(".btn-supprimer")
+    if(!btnClickSupp) return
+    const idSupp = btnClickSupp.dataset.id
+    const fin = allPlants.findIndex((s) => s.id === idSupp)
+    if(fin < 0) return
+
+    allPlants.splice(fin, 1)
+    
+    modifCard()
+
+    
 })
