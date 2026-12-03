@@ -2,6 +2,9 @@ import { getPlants, allPlants } from "./plants.js";
 import { affichageContainer, modifCard } from "./affichage.js";
 import { formvalide } from "./validation.js";
 import { dashBoard } from "./dashboard.js"
+import { weatherMeto } from "./weather.js";
+
+
 
 async function initApp() {
     const tousPlants = await getPlants()
@@ -107,3 +110,5 @@ plantsContainer.addEventListener("click", (e) => {
     
     modifCard()
 })
+
+
