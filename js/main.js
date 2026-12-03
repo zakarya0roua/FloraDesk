@@ -112,3 +112,12 @@ plantsContainer.addEventListener("click", (e) => {
 })
 
 
+// meto
+
+const ville = document.querySelector("#city")
+const btnWeather = document.querySelector("#weather-btn")
+
+btnWeather.addEventListener("click", () => {
+    if(ville.value.trim() === "") return
+    weatherMeto(ville.value)
+})
