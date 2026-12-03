@@ -1,13 +1,14 @@
 import { getPlants, allPlants } from "./plants.js";
 import { affichageContainer, modifCard } from "./affichage.js";
 import { formvalide } from "./validation.js";
-
+import { dashBoard } from "./dashboard.js"
 
 async function initApp() {
     const tousPlants = await getPlants()
     tousPlants.forEach((plant) => {
         affichageContainer(plant)
     })
+    dashBoard(tousPlants)
 }
 initApp()
 
@@ -45,8 +46,8 @@ plantForm.addEventListener("submit", (event) => {
         findPlant.quantity = Number(plantQuantity.value)
         findPlant.price = Number(plantPrice.value)
         findPlant.image = plantImage.value
-        
         modifCard()
+        dashBoard(allPlants)
         
     } else {
         const newId = crypto.randomUUID()
@@ -63,7 +64,7 @@ plantForm.addEventListener("submit", (event) => {
         
         
         allPlants.unshift(objPlant)
-        
+        dashBoard(allPlants)
         affichageContainer(objPlant)
         
     }
@@ -102,8 +103,7 @@ plantsContainer.addEventListener("click", (e) => {
     if(fin < 0) return
 
     allPlants.splice(fin, 1)
+    dashBoard(allPlants)
     
     modifCard()
-
-    
 })

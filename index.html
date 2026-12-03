@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -14,7 +13,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <style>
         body {
@@ -64,7 +64,8 @@
                         <p class="text-sm font-semibold">Administrateur</p>
                         <p class="text-xs text-gray-400">Pépinière Flora</p>
                     </div>
-                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-800 font-bold">
+                    <div
+                        class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-800 font-bold">
                         A
                     </div>
                 </div>
@@ -97,7 +98,7 @@
                 </a>
             </div>
 
-            <div id="kpi-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div id="kpi-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
                 <article class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
                     <div class="flex items-center justify-between mb-5">
@@ -150,6 +151,26 @@
                     </p>
                 </article>
 
+                <article class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="flex items-center justify-between mb-5">
+                        <p class="text-gray-500 text-sm font-medium">
+                            Stock critique
+                        </p>
+                        <div class="w-11 h-11 bg-red-100 rounded-xl flex items-center justify-center text-xl">
+                            ⚠️
+                        </div>
+                    </div>
+
+                    <p id="total-critical" class="text-3xl font-extrabold text-red-600" aria-live="polite">
+                        --
+                    </p>
+
+                    <p class="text-xs text-gray-400 mt-2">
+                        Plantes nécessitant un réapprovisionnement
+                    </p>
+                </article>
+
+
             </div>
         </section>
 
@@ -172,8 +193,7 @@
                         <label for="city" class="block text-sm font-semibold mb-2">
                             Choisir une ville
                         </label>
-                        <input type="text" id="city" name="city"
-                            placeholder="Ex: Agadir, Rabat, Nador..."
+                        <input type="text" id="city" name="city" placeholder="Ex: Agadir, Rabat, Nador..."
                             autocomplete="off"
                             class="bg-white text-gray-800 rounded-xl px-4 py-3 w-full outline-none focus:ring-2 focus:ring-green-300">
                     </div>
@@ -190,8 +210,7 @@
                     </p>
                 </div>
 
-                <div id="weather-error"
-                    class="hidden mt-5 bg-red-500/20 border border-red-200/30 rounded-xl p-4"
+                <div id="weather-error" class="hidden mt-5 bg-red-500/20 border border-red-200/30 rounded-xl p-4"
                     role="alert" aria-live="assertive">
                 </div>
 
@@ -263,8 +282,7 @@
                         <label for="search" class="block text-sm font-medium mb-2">
                             Rechercher une plante
                         </label>
-                        <input type="search" id="search" name="search"
-                            placeholder="Nom commun ou scientifique..."
+                        <input type="search" id="search" name="search" placeholder="Nom commun ou scientifique..."
                             class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100">
                     </div>
 
@@ -304,8 +322,7 @@
                 </div>
             </div>
 
-            <div id="plants-container"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+            <div id="plants-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
                 aria-live="polite" aria-busy="false">
             </div>
 
@@ -319,8 +336,7 @@
                 </p>
             </div>
 
-            <div id="plants-error"
-                class="hidden mt-5 bg-red-50 border border-red-200 rounded-xl p-4 text-red-700"
+            <div id="plants-error" class="hidden mt-5 bg-red-50 border border-red-200 rounded-xl p-4 text-red-700"
                 role="alert" aria-live="assertive">
             </div>
 
@@ -352,8 +368,7 @@
                             <label for="plant-name" class="block text-sm font-semibold mb-2">
                                 Nom de la plante *
                             </label>
-                            <input type="text" id="plant-name" name="nom"
-                                placeholder="Ex: Menthe verte" required
+                            <input type="text" id="plant-name" name="nom" placeholder="Ex: Menthe verte" required
                                 aria-describedby="name-error"
                                 class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
                             <p id="name-error" class="text-red-600 text-xs mt-2" aria-live="polite"></p>
@@ -366,16 +381,14 @@
                             <input type="text" id="plant-scientific-name" name="nomScientifique"
                                 placeholder="Ex: Mentha spicata"
                                 class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
-                            <p id="name-scientifique-error"
-                                class="text-red-600 text-xs mt-2" aria-live="polite"></p>
+                            <p id="name-scientifique-error" class="text-red-600 text-xs mt-2" aria-live="polite"></p>
                         </div>
 
                         <div>
                             <label for="plant-category" class="block text-sm font-semibold mb-2">
                                 Catégorie *
                             </label>
-                            <select id="plant-category" name="categorie" required
-                                aria-describedby="category-error"
+                            <select id="plant-category" name="categorie" required aria-describedby="category-error"
                                 class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-green-600">
 
                                 <option value="">Choisir une catégorie</option>
@@ -409,8 +422,7 @@
                             <label for="plant-quantity" class="block text-sm font-semibold mb-2">
                                 Quantité *
                             </label>
-                            <input type="number" id="plant-quantity" name="quantite"
-                                placeholder="Ex: 8" required
+                            <input type="number" id="plant-quantity" name="quantite" placeholder="Ex: 8" required
                                 aria-describedby="quantity-error"
                                 class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
                             <p id="quantity-error" class="text-red-600 text-xs mt-2" aria-live="polite"></p>
@@ -420,8 +432,7 @@
                             <label for="plant-price" class="block text-sm font-semibold mb-2">
                                 Prix unitaire (DH) *
                             </label>
-                            <input type="number" id="plant-price" name="prix"
-                                placeholder="Ex: 15" required
+                            <input type="number" id="plant-price" name="prix" placeholder="Ex: 15" required
                                 aria-describedby="price-error"
                                 class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
                             <p id="price-error" class="text-red-600 text-xs mt-2" aria-live="polite"></p>
@@ -431,8 +442,7 @@
                             <label for="plant-image" class="block text-sm font-semibold mb-2">
                                 URL de l'image (optionnelle)
                             </label>
-                            <input type="url" id="plant-image" name="image"
-                                placeholder="https://example.com/image.jpg"
+                            <input type="url" id="plant-image" name="image" placeholder="https://example.com/image.jpg"
                                 aria-describedby="image-error"
                                 class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
                             <p id="image-error" class="text-red-600 text-xs mt-2" aria-live="polite"></p>
@@ -440,9 +450,7 @@
 
                     </div>
 
-                    <div id="form-message"
-                        class="hidden mt-5 rounded-xl p-4"
-                        role="status" aria-live="polite">
+                    <div id="form-message" class="hidden mt-5 rounded-xl p-4" role="status" aria-live="polite">
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-3 mt-8">
@@ -475,4 +483,5 @@
     <script type="module" src="./js/main.js"></script>
 
 </body>
+
 </html>

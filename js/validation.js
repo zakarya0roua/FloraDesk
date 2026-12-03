@@ -20,7 +20,7 @@ export const formvalide = (plantName, plantScientificName, plantCategory, plantE
         nameError.textContent = "le nom est vide"
         return false
     }
-    const nameRegex = /^[A-Za-zÀ-ÿ\s'-]+$/;
+    const nameRegex = /^[A-Za-zÀ-ÿ\s'-]{3,}$/;
     if (!nameRegex.test(plantName)) {
         nameError.textContent = "Le nom contient des caractères invalides !";
         return false
