@@ -18,12 +18,12 @@ const searchInput = document.querySelector("#search")
 const categoryInput = document.querySelector("#category")
 const sortIput = document.querySelector("#sort")
 
-function renderPlants(){
+function renderPlants() {
     let resultat = allPlants
     resultat = searchPlants(resultat, searchInput.value)
     resultat = filterByCategory(resultat, categoryInput.value)
     resultat = sortPlants(resultat, sortIput.value)
-    
+
     modifCard(resultat.slice(0, 12))
 }
 
@@ -56,9 +56,9 @@ plantForm.addEventListener("submit", (event) => {
     event.preventDefault()
 
     const valider = formvalide(plantName.value, plantScientificName.value, plantCategory.value, plantExposition.value, plantQuantity.value, plantPrice.value, plantImage.value)
-    
+
     if (!valider) return
-    
+
     document.querySelector("#submit-btn").textContent = "Ajouter la plante"
 
     if (idModif) {
@@ -66,7 +66,6 @@ plantForm.addEventListener("submit", (event) => {
         const findPlant = allPlants.find((f) => f.id === idModif)
         if (!findPlant) return
 
-        
         findPlant.name = plantName.value
         findPlant.scientificName = plantScientificName.value
         findPlant.category = plantCategory.value
@@ -76,7 +75,7 @@ plantForm.addEventListener("submit", (event) => {
         findPlant.image = plantImage.value
         renderPlants()
         dashBoard(allPlants)
-        
+
     } else {
         const newId = crypto.randomUUID()
         const objPlant = {
@@ -89,29 +88,29 @@ plantForm.addEventListener("submit", (event) => {
             price: Number(plantPrice.value),
             image: plantImage.value,
         }
-        
-        
+
+
         allPlants.unshift(objPlant)
         dashBoard(allPlants)
         renderPlants()
-        
+
     }
     idModif = null
-    
+
     plantForm.reset()
 })
 
 const plantsContainer = document.querySelector("#plants-container")
 plantsContainer.addEventListener("click", (event) => {
-    
+
     const btnClickMode = event.target.closest(".btn-modifier")
     if (btnClickMode === null) return
-    
+
     idModif = btnClickMode.dataset.id
-    
+
     const findPlant = allPlants.find((f) => f.id === idModif)
     if (!findPlant) return
-    
+
     document.querySelector("#submit-btn").textContent = "Enregistrer les modifications"
     plantName.value = findPlant.name
     plantScientificName.value = findPlant.scientificName
@@ -121,18 +120,23 @@ plantsContainer.addEventListener("click", (event) => {
     plantPrice.value = findPlant.price
     plantImage.value = findPlant.image
 
+    // pur scroll 
+    document.querySelector("#formulaire").scrollIntoView({ behavior: "smooth" })
+    plantName.focus({ preventScroll: true })
+
 })
 
 plantsContainer.addEventListener("click", (e) => {
     const btnClickSupp = e.target.closest(".btn-supprimer")
-    if(!btnClickSupp) return
+    if (!btnClickSupp) return
     const idSupp = btnClickSupp.dataset.id
+    if (!confirm("Voulez-vous vraiment supprimer cette plante ?")) return
     const fin = allPlants.findIndex((s) => s.id === idSupp)
-    if(fin < 0) return
+    if (fin < 0) return
 
     allPlants.splice(fin, 1)
     dashBoard(allPlants)
-    
+
     renderPlants()
 })
 
@@ -143,7 +147,7 @@ const ville = document.querySelector("#city")
 const btnWeather = document.querySelector("#weather-btn")
 
 btnWeather.addEventListener("click", () => {
-    if(ville.value.trim() === "") return
+    if (ville.value.trim() === "") return
     weatherMeto(ville.value)
 })
 

@@ -1,4 +1,5 @@
 import {WEATHER_CODES} from "./icons.js"
+import axios from "axios"
 
 const weatherLoader = document.querySelector("#weather-loader")
 const weatherError = document.querySelector("#weather-error")
