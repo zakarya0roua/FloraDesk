@@ -120,7 +120,7 @@ plantsContainer.addEventListener("click", (event) => {
     plantPrice.value = findPlant.price
     plantImage.value = findPlant.image
 
-    // pur scroll 
+    // pur scroll  
     document.querySelector("#formulaire").scrollIntoView({ behavior: "smooth" })
     plantName.focus({ preventScroll: true })
 
