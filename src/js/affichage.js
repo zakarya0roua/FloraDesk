@@ -1,7 +1,7 @@
 import { allPlants } from "./plants.js";
 
 const plantsContainer = document.querySelector("#plants-container")
-export const affichageContainer = (plant) => {
+const affichageContainer = (plant) => {
 
     const divprancipale = document.createElement("div")
     const img = document.createElement("img")
@@ -13,7 +13,6 @@ export const affichageContainer = (plant) => {
     const price = document.createElement("p")
     const btnModif = document.createElement("button")
     const btnSuppr = document.createElement("button")
-
     
 
     divprancipale.classList.add("bg-white", "rounded-2xl", "shadow-md", "overflow-hidden", "p-4", "flex", "flex-col", "gap-3")
@@ -30,6 +29,11 @@ export const affichageContainer = (plant) => {
     btnModif.dataset.id = plant.id
     btnSuppr.dataset.id = plant.id
 
+    // if stock <= 5
+    const stockCritique = document.createElement("span")
+    stockCritique.classList.add("bg-red-100", "text-red-700", "text-xs", "font-bold", "px-1", "rounded-full", "w-fit")
+    stockCritique.textContent = `${plant.quantity} ⚠️ Stock critique`
+
 
     img.src = plant.image
     nom.textContent = plant.name
@@ -41,14 +45,24 @@ export const affichageContainer = (plant) => {
     btnModif.textContent = "✏️ Modifier"
     btnSuppr.textContent = "🗑️ Supprimer"
 
-    divprancipale.append(img, nom, scientificName, category, exposition, quantity, price, btnModif, btnSuppr)
+    divprancipale.append(
+        img, nom, scientificName, category, exposition,
+            (plant.quantity <= 5) ? stockCritique : quantity,
+                price, btnModif, btnSuppr
+    )
+
     plantsContainer.append(divprancipale)
 }
 
 
-export const modifCard = () => {
+export const modifCard = (plants) => {
     plantsContainer.innerHTML = ""
-    allPlants.forEach((pla) => {
+    if(plants === undefined) plants = allPlants
+    if (plants.length === 0) {
+    plantsContainer.innerHTML = `<p class="col-span-full text-center text-gray-500">Aucune plante trouvée.</p>`
+    return
+    }
+    plants.forEach((pla) => {
         affichageContainer(pla)
     })
 }
