@@ -1,19 +1,44 @@
 import { getPlants, allPlants } from "./plants.js";
-import { affichageContainer, modifCard } from "./affichage.js";
+import { modifCard } from "./affichage.js";
 import { formvalide } from "./validation.js";
 import { dashBoard } from "./dashboard.js"
 import { weatherMeto } from "./weather.js";
-
+import { searchPlants, filterByCategory, sortPlants } from "./filter.js"
 
 
 async function initApp() {
     const tousPlants = await getPlants()
-    tousPlants.forEach((plant) => {
-        affichageContainer(plant)
-    })
+    renderPlants()
     dashBoard(tousPlants)
 }
 initApp()
+
+// filtration
+const searchInput = document.querySelector("#search")
+const categoryInput = document.querySelector("#category")
+const sortIput = document.querySelector("#sort")
+
+function renderPlants(){
+    let resultat = allPlants
+    resultat = searchPlants(resultat, searchInput.value)
+    resultat = filterByCategory(resultat, categoryInput.value)
+    resultat = sortPlants(resultat, sortIput.value)
+    
+    modifCard(resultat.slice(0, 12))
+}
+
+searchInput.addEventListener("input", (event) => {
+    renderPlants()
+})
+categoryInput.addEventListener("change", (event) => {
+    renderPlants()
+})
+sortIput.addEventListener("change", (event) => {
+    renderPlants()
+})
+
+
+
 
 const plantForm = document.querySelector("#plant-form")
 
@@ -49,7 +74,7 @@ plantForm.addEventListener("submit", (event) => {
         findPlant.quantity = Number(plantQuantity.value)
         findPlant.price = Number(plantPrice.value)
         findPlant.image = plantImage.value
-        modifCard()
+        renderPlants()
         dashBoard(allPlants)
         
     } else {
@@ -68,7 +93,7 @@ plantForm.addEventListener("submit", (event) => {
         
         allPlants.unshift(objPlant)
         dashBoard(allPlants)
-        affichageContainer(objPlant)
+        renderPlants()
         
     }
     idModif = null
@@ -108,7 +133,7 @@ plantsContainer.addEventListener("click", (e) => {
     allPlants.splice(fin, 1)
     dashBoard(allPlants)
     
-    modifCard()
+    renderPlants()
 })
 
 
@@ -121,3 +146,4 @@ btnWeather.addEventListener("click", () => {
     if(ville.value.trim() === "") return
     weatherMeto(ville.value)
 })
+

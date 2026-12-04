@@ -6,6 +6,6 @@ export const getPlants = async () => {
         allPlants = response.data.plants
         return allPlants
     }catch(error){
-        console.log(error)
+        
     }
 }

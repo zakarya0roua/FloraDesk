@@ -1,7 +1,7 @@
 import { allPlants } from "./plants.js";
 
 const plantsContainer = document.querySelector("#plants-container")
-export const affichageContainer = (plant) => {
+const affichageContainer = (plant) => {
 
     const divprancipale = document.createElement("div")
     const img = document.createElement("img")
@@ -46,9 +46,10 @@ export const affichageContainer = (plant) => {
 }
 
 
-export const modifCard = () => {
+export const modifCard = (plants) => {
     plantsContainer.innerHTML = ""
-    allPlants.forEach((pla) => {
+    if(plants === undefined) plants = allPlants
+    plants.forEach((pla) => {
         affichageContainer(pla)
     })
 }
