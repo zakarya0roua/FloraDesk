@@ -1,25 +1,40 @@
 # 🌿 FloraDesk
 
 Application web de gestion d'inventaire pour une pépinière, avec météo intégrée pour adapter l'arrosage.
-Projet individuel réalisé à YouCode (brief S3-B8) en **JavaScript Vanilla**, sans framework JS.
+Projet individuel réalisé à YouCode (brief S3-B8), en **JavaScript Vanilla**, sans framework JS.
 
-🔗 **Démo en ligne** : https://zakarya0roua.github.io/NOM-DU-REPO/
-📋 **Tableau de suivi GitHub Projects** : https://github.com/users/zakarya0roua/projects/9
+## 🔗 Liens
+
+- 🌐 **Application en ligne** : https://zakarya0roua.github.io/FloraDesk/
+- 💻 **Dépôt GitHub** : https://github.com/zakarya0roua/FloraDesk
+- 📋 **Tableau de suivi (GitHub Projects)** : https://github.com/users/zakarya0roua/projects/9/views/1
+- 🚀 **Déploiements** : https://github.com/zakarya0roua/FloraDesk/deployments
 
 ## 📸 Captures d'écran
 
-| Desktop (1440px) | Tablette (768px) | Mobile (375px) |
-|---|---|---|
-| ![Desktop](screenshots/desktop.webp) | ![Tablette](screenshots/tablet.webp) | ![Mobile](screenshots/mobile.webp) |
+### Tableau de bord et recherche de ville
+![Tableau de bord](screenshots/dashboard.webp)
+
+### Météo avec conseil d'arrosage
+![Météo](screenshots/meteo.webp)
+
+### Inventaire : recherche, filtre, tri et cartes
+![Inventaire](screenshots/inventaire.webp)
+
+### Formulaire d'ajout
+![Formulaire d'ajout](screenshots/formulaire-ajout.webp)
+
+### Formulaire de modification
+![Formulaire de modification](screenshots/formulaire-modification.webp)
 
 ## ✨ Fonctionnalités
 
-- **Tableau de bord** : nombre de références, quantité totale, valeur du stock (DH) et nombre de stocks critiques, mis à jour après chaque ajout, modification ou suppression.
-- **Inventaire (CRUD)** : affichage des plantes en grille de cartes, ajout, modification (formulaire pré-rempli) et suppression avec confirmation.
-- **Stock critique** : badge d'alerte lorsque la quantité est inférieure ou égale à 5.
+- **Tableau de bord** : nombre de références, quantité totale, valeur du stock (DH) et stock critique, mis à jour après chaque ajout, modification ou suppression.
+- **Inventaire (CRUD)** : plantes chargées depuis `plants.json` et affichées en cartes ; ajout, modification (formulaire pré-rempli) et suppression avec confirmation.
+- **Stock critique** : alerte lorsque la quantité est inférieure ou égale à 5.
 - **Validation du formulaire** : nom, catégorie, exposition, quantité (entier positif), prix (nombre positif) et URL d'image (optionnelle), avec messages d'erreur sous chaque champ.
-- **Recherche, filtre et tri** : recherche par nom commun ou scientifique, filtre par catégorie, tri par nom (A-Z / Z-A), prix et quantité.
-- **Météo par ville** : température, précipitations, vent, icône et conseil d'arrosage via l'API Open-Meteo, avec loader et messages d'erreur (ville introuvable, pas de réseau).
+- **Recherche, filtre et tri** : recherche par nom commun ou scientifique, filtre par catégorie, tri par nom, prix et quantité.
+- **Météo par ville** : température, précipitations, vent, icône et conseil d'arrosage via Open-Meteo, avec loader et messages d'erreur (ville introuvable, pas de réseau).
 - **États vides** : message clair lorsqu'aucune plante ne correspond à la recherche.
 - **Responsive et accessible** : balises sémantiques, `label for`, attributs ARIA, navigation au clavier.
 
@@ -31,25 +46,20 @@ Projet individuel réalisé à YouCode (brief S3-B8) en **JavaScript Vanilla**, 
 - [Axios](https://axios-http.com/)
 - [Open-Meteo](https://open-meteo.com/) (Geocoding + Forecast, sans clé API)
 - [Vite](https://vite.dev/)
-- Git / GitHub, GitHub Pages
+- Git / GitHub, GitHub Projects, GitHub Pages
 
 ## 🚀 Lancer le projet
 
 Prérequis : [Node.js](https://nodejs.org/) (version LTS).
 
 ```bash
-# 1. Cloner le dépôt
-git clone https://github.com/zakarya0roua/NOM-DU-REPO.git
-cd NOM-DU-REPO
-
-# 2. Installer les dépendances
+git clone https://github.com/zakarya0roua/FloraDesk.git
+cd FloraDesk
 npm install
-
-# 3. Lancer le serveur de développement
 npm run dev
 ```
 
-Ouvrir ensuite l'adresse affichée dans le terminal (par défaut `http://localhost:5173`).
+Ouvrir ensuite l'adresse affichée dans le terminal (par défaut `http://localhost:5173/FloraDesk/`).
 
 Autres commandes :
 
@@ -65,6 +75,7 @@ npm run deploy    # publie dist/ sur GitHub Pages
 FloraDesk/
 ├── index.html
 ├── public/data/plants.json   # données de départ
+├── screenshots/              # captures du README
 └── src/js/
     ├── main.js               # point d'entrée et événements
     ├── plants.js             # chargement des données

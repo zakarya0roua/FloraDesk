@@ -13,7 +13,7 @@ const affichageContainer = (plant) => {
     const price = document.createElement("p")
     const btnModif = document.createElement("button")
     const btnSuppr = document.createElement("button")
-    
+
 
     divprancipale.classList.add("bg-white", "rounded-2xl", "shadow-md", "overflow-hidden", "p-4", "flex", "flex-col", "gap-3")
     img.classList.add("w-full", "h-48", "object-cover", "rounded-xl")
@@ -28,6 +28,7 @@ const affichageContainer = (plant) => {
 
     btnModif.dataset.id = plant.id
     btnSuppr.dataset.id = plant.id
+    divprancipale.id = `plant-${plant.id}`
 
     // if stock <= 5
     const stockCritique = document.createElement("span")
@@ -47,8 +48,8 @@ const affichageContainer = (plant) => {
 
     divprancipale.append(
         img, nom, scientificName, category, exposition,
-            (plant.quantity <= 5) ? stockCritique : quantity,
-                price, btnModif, btnSuppr
+        (plant.quantity <= 5) ? stockCritique : quantity,
+        price, btnModif, btnSuppr
     )
 
     plantsContainer.append(divprancipale)
@@ -57,10 +58,10 @@ const affichageContainer = (plant) => {
 
 export const modifCard = (plants) => {
     plantsContainer.innerHTML = ""
-    if(plants === undefined) plants = allPlants
+    if (plants === undefined) plants = allPlants
     if (plants.length === 0) {
-    plantsContainer.innerHTML = `<p class="col-span-full text-center text-gray-500">Aucune plante trouvée.</p>`
-    return
+        plantsContainer.innerHTML = `<p class="col-span-full text-center text-gray-500">Aucune plante trouvée.</p>`
+        return
     }
     plants.forEach((pla) => {
         affichageContainer(pla)

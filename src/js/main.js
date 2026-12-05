@@ -76,6 +76,11 @@ plantForm.addEventListener("submit", (event) => {
         renderPlants()
         dashBoard(allPlants)
 
+        const card = document.getElementById(`plant-${idModif}`)
+        card?.scrollIntoView({ behavior: "smooth", block: "center" })
+        card?.classList.add("ring-2", "ring-emerald-500")
+        setTimeout(() => card?.classList.remove("ring-2", "ring-emerald-500"), 2000)
+
     } else {
         const newId = crypto.randomUUID()
         const objPlant = {
