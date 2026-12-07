@@ -8,6 +8,7 @@ Projet individuel réalisé à YouCode (brief S3-B8), en **JavaScript Vanilla**,
 - 🌐 **Application en ligne** : https://zakarya0roua.github.io/FloraDesk/
 - 💻 **Dépôt GitHub** : https://github.com/zakarya0roua/FloraDesk
 - 📋 **Tableau de suivi (GitHub Projects)** : https://github.com/users/zakarya0roua/projects/9/views/1
+- 🎤 **Présentation (Canva)** : https://www.canva.com/design/DAHdCciYqII/o4QHXbqWXGq79g11yjGdpw/edit
 
 
 ## 📸 Captures d'écran
