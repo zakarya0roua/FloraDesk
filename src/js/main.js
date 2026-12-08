@@ -156,3 +156,15 @@ btnWeather.addEventListener("click", () => {
     weatherMeto(ville.value)
 })
 
+// 
+
+function cat(category){
+    const dd = allPlants.filter((pla) => {
+        return (
+            pla.category.toLowerCase().trim() === category.toLowerCase().trim()
+        )
+    })
+
+    console.log(dd.length)
+}
+cat("Aromatique")

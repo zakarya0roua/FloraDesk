@@ -15,14 +15,14 @@ const affichageContainer = (plant) => {
     const btnSuppr = document.createElement("button")
 
 
-    divprancipale.classList.add("bg-white", "rounded-2xl", "shadow-md", "overflow-hidden", "p-4", "flex", "flex-col", "gap-3")
+    divprancipale.classList.add("cards","bg-white", "rounded-2xl", "shadow-md", "overflow-hidden", "p-4", "flex", "flex-col", "gap-3")
     img.classList.add("w-full", "h-48", "object-cover", "rounded-xl")
     nom.classList.add("text-xl", "font-bold", "text-gray-800")
     scientificName.classList.add("text-sm", "italic", "text-gray-500")
-    category.classList.add("text-sm", "text-emerald-700", "font-semibold")
+    category.classList.add("category","text-sm", "text-emerald-700", "font-semibold")
     exposition.classList.add("text-sm", "text-gray-600")
     quantity.classList.add("text-sm", "text-gray-700")
-    price.classList.add("text-lg", "font-bold", "text-emerald-600")
+    price.classList.add("price","text-lg", "font-bold", "text-emerald-600")
     btnModif.classList.add("btn-modifier", "bg-emerald-600", "hover:bg-emerald-700", "text-white", "font-semibold", "px-4", "py-2", "rounded-xl", "transition", "duration-200", "cursor-pointer", "shadow-sm")
     btnSuppr.classList.add("btn-supprimer", "bg-red-700", "hover:bg-red-500", "text-white", "font-semibold", "px-4", "py-2", "rounded-xl", "transition", "duration-200", "cursor-pointer", "shadow-sm")
 
