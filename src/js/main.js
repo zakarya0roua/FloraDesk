@@ -10,6 +10,8 @@ async function initApp() {
     const tousPlants = await getPlants()
     renderPlants()
     dashBoard(tousPlants)
+
+    cat("Aromatique")
 }
 initApp()
 
@@ -167,4 +169,3 @@ function cat(category){
 
     console.log(dd.length)
 }
-cat("Aromatique")
